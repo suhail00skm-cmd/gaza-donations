@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #059669;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-brand: var(--brand);
+  --color-brand-50: color-mix(in oklab, var(--brand) 7%, white);
+  --color-brand-100: color-mix(in oklab, var(--brand) 14%, white);
+  --color-brand-200: color-mix(in oklab, var(--brand) 28%, white);
+  --color-brand-600: var(--brand);
+  --color-brand-700: color-mix(in oklab, var(--brand) 85%, black);
+  --color-brand-800: color-mix(in oklab, var(--brand) 70%, black);
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  @apply bg-slate-50 text-slate-800 font-sans antialiased;
+  margin: 0;
+}
+
+.ltr-value { direction: ltr; unicode-bidi: isolate; }
+
+.fade-up { animation: fadeUp .55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.toast-in { animation: toastIn .28s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 12px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-800 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand-100;
+}
+@utility label { @apply mb-1.5 block text-sm font-medium text-slate-600; }
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-[15px] font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none;
+}
+@utility btn-primary { @apply btn bg-brand text-white shadow-sm hover:bg-brand-700; }
+@utility btn-soft { @apply btn bg-brand-50 text-brand-700 hover:bg-brand-100; }
+@utility btn-ghost { @apply btn bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50; }
+@utility btn-danger { @apply btn bg-rose-50 text-rose-700 hover:bg-rose-100; }
+@utility card { @apply rounded-3xl bg-white ring-1 ring-slate-200/70 shadow-[0_1px_2px_rgba(15,23,42,.04),0_8px_24px_-12px_rgba(15,23,42,.08)]; }
